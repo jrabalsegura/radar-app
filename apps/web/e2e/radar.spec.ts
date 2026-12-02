@@ -16,7 +16,8 @@ test('recorre el radar con controles accesibles y conserva la edad visible', asy
     }
     if (
       url.hostname === 'tiles.openfreemap.org' &&
-      pathname.startsWith('/planet/') &&
+      // El estilo de OpenFreeMap alterna entre /planet/ y /backup_planet/.
+      /^\/(backup_)?planet\//.test(pathname) &&
       pathname.endsWith('.pbf')
     ) {
       vectorTileResponses.push({
